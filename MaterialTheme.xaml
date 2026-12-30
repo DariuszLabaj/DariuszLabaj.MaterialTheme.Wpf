@@ -11,6 +11,7 @@
         <ResourceDictionary Source="/DariuszLabaj.MaterialTheme.Wpf;component/Themes/Schemes/light.xaml"/>
 
         <ResourceDictionary Source="/DariuszLabaj.MaterialTheme.Wpf;component/Controls/Cards.xaml"/>
+        <ResourceDictionary Source="/DariuszLabaj.MaterialTheme.Wpf;component/Controls/DatePicker.xaml"/>
         <ResourceDictionary Source="/DariuszLabaj.MaterialTheme.Wpf;component/Controls/Button.xaml"/>
         <ResourceDictionary Source="/DariuszLabaj.MaterialTheme.Wpf;component/Controls/CheckBox.xaml"/>
         <ResourceDictionary Source="/DariuszLabaj.MaterialTheme.Wpf;component/Controls/ComboBox.xaml"/>
@@ -60,6 +61,8 @@
     <Style TargetType="CheckBox" BasedOn="{StaticResource md.checkbox}"/>
     <Style TargetType="RadioButton" BasedOn="{StaticResource md.radio-button}"/>
     <Style TargetType="ComboBox" BasedOn="{StaticResource md.comboBox}"/>
+    <Style TargetType="DatePicker" BasedOn="{StaticResource md.DatePicker}"/>
+    <Style TargetType="Calendar" BasedOn="{StaticResource md.Calendar}"/>
     <Style TargetType="ProgressBar" BasedOn="{StaticResource md.ProgressBar}"/>
     <Style TargetType="Thumb" BasedOn="{StaticResource md.sys.Thumb}"/>
     <Style TargetType="ScrollBar" BasedOn="{StaticResource md.ScrollBar}"/>

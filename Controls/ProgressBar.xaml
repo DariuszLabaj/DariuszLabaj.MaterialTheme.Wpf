@@ -29,26 +29,32 @@
             <Rectangle x:Name="PART_Track"
                    Fill ="{TemplateBinding Background}"
                    RenderTransformOrigin="1,1"
-                   RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}"
-                   RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}">
+                   RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                   RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}">
             </Rectangle>
             <Grid x:Name="PART_Indicator" HorizontalAlignment="Left">
                 <Grid.Clip>
                     <RectangleGeometry 
-                    Rect="{Binding RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={StaticResource RectConverter}}"
-                    RadiusX="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Mode=OneWay, Converter={conv:ScaleConverter 0.5}}" 
-                    RadiusY="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Mode=OneWay, Converter={conv:ScaleConverter 0.5}}"/>
+                        RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                        RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}">
+                        <RectangleGeometry.Rect>
+                            <MultiBinding Converter="{StaticResource RectConverter}">
+                                <Binding ElementName="TemplateRoot" Path="ActualWidth"/>
+                                <Binding ElementName="TemplateRoot" Path="ActualHeight"/>
+                            </MultiBinding>
+                        </RectangleGeometry.Rect>
+                    </RectangleGeometry>
                 </Grid.Clip>
                 <Rectangle x:Name="Indicator"
                        Fill="{TemplateBinding Foreground}"
-                       RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}"
-                       RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}">
+                       RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                       RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}">
                 </Rectangle>
                 <Rectangle x:Name="Animation"
                        Fill="{TemplateBinding Foreground}"
                        RenderTransformOrigin="0.5,0.5"
-                       RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 2}}"
-                       RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 2}}">
+                       RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 2}}"
+                       RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 2}}">
                     <Rectangle.RenderTransform>
                         <TransformGroup>
                             <ScaleTransform/>
@@ -60,9 +66,9 @@
                 </Rectangle>
             </Grid>
             <Rectangle x:Name="ProgressBarStop" Fill="{TemplateBinding Foreground}" 
-                   RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}" 
-                   RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}" 
-                   Width="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}}" HorizontalAlignment="Right"/>
+                   RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                   RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}" 
+                   Width="{Binding ActualHeight, ElementName=TemplateRoot}" HorizontalAlignment="Right"/>
 
         </Grid>
         <ControlTemplate.Triggers>
@@ -72,6 +78,8 @@
                         <RotateTransform Angle="-90"/>
                     </Setter.Value>
                 </Setter>
+                <Setter Property="Width" TargetName="TemplateRoot" Value="{Binding Path=Height, RelativeSource={RelativeSource TemplatedParent}}"/>
+                <Setter Property="Height" TargetName="TemplateRoot" Value="{Binding Path=Width, RelativeSource={RelativeSource TemplatedParent}}"/>
             </Trigger>
             <Trigger Property="IsIndeterminate" Value="true">
                 <Setter Property="Visibility" TargetName="Indicator" Value="Collapsed"/>
@@ -106,26 +114,32 @@
             <Rectangle x:Name="PART_Track"
                    Fill ="{TemplateBinding Background}"
                    RenderTransformOrigin="1,1"
-                   RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}"
-                   RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}">
+                   RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                   RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}">
             </Rectangle>
             <Grid x:Name="PART_Indicator" HorizontalAlignment="Left">
                 <Grid.Clip>
                     <RectangleGeometry 
-                    Rect="{Binding RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={StaticResource RectConverter}}"
-                    RadiusX="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Mode=OneWay, Converter={conv:ScaleConverter 0.5}}" 
-                    RadiusY="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Mode=OneWay, Converter={conv:ScaleConverter 0.5}}"/>
+                        RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                        RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}">
+                        <RectangleGeometry.Rect>
+                            <MultiBinding Converter="{StaticResource RectConverter}">
+                                <Binding ElementName="TemplateRoot" Path="ActualWidth"/>
+                                <Binding ElementName="TemplateRoot" Path="ActualHeight"/>
+                            </MultiBinding>
+                        </RectangleGeometry.Rect>
+                    </RectangleGeometry>
                 </Grid.Clip>
                 <Rectangle x:Name="Indicator"
                        Fill="{TemplateBinding Foreground}"
-                       RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}"
-                       RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 0.5}}">
+                       RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}"
+                       RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 0.5}}">
                 </Rectangle>
                 <Rectangle x:Name="Animation"
                        Fill="{TemplateBinding Foreground}"
                        RenderTransformOrigin="0.5,0.5"
-                       RadiusX="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 2}}"
-                       RadiusY="{Binding Path=ActualHeight, RelativeSource={RelativeSource AncestorType=ProgressBar}, Converter={conv:ScaleConverter 2}}">
+                       RadiusX="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 2}}"
+                       RadiusY="{Binding ActualHeight, ElementName=TemplateRoot, Converter={conv:ScaleConverter 2}}">
                     <Rectangle.RenderTransform>
                         <TransformGroup>
                             <ScaleTransform/>
@@ -144,6 +158,8 @@
                         <RotateTransform Angle="-90"/>
                     </Setter.Value>
                 </Setter>
+                <Setter Property="Width" TargetName="TemplateRoot" Value="{Binding Path=Height, RelativeSource={RelativeSource TemplatedParent}}"/>
+                <Setter Property="Height" TargetName="TemplateRoot" Value="{Binding Path=Width, RelativeSource={RelativeSource TemplatedParent}}"/>
             </Trigger>
             <Trigger Property="IsIndeterminate" Value="true">
                 <Setter Property="Visibility" TargetName="Indicator" Value="Collapsed"/>
